@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Outfit", sans-serif;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at top, rgba(139, 92, 246, 0.14), transparent 35%),
+    linear-gradient(180deg, #0b001a 0%, #080014 100%);
+  background-attachment: fixed;
+}
+
+/* Rotating rings around the profile photo */
+.orbit-ring {
+  animation: spin 24s linear infinite;
+}
+.animate-spin-slow {
+  animation: spin 16s linear infinite;
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pause the skill rows on hover; stop them for users who prefer less motion */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .orbit-ring,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  /* Frosted glass card used across the site */
+  .glass {
+    @apply border border-stroke bg-panel backdrop-blur-xl;
+  }
+}
